@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>家用电器百科｜中·西·拼音对照卡（三端适配）</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef5ff 0%, #e0edfc 100%);
+            font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 1rem;
+            color: #1e3a5f;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 2rem;
+            padding: 1.5rem 1.2rem 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(2px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: clamp(1.6rem, 6vw, 2.8rem);
+            background: linear-gradient(135deg, #2c7da0, #1f6390);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .sub {
+            font-size: 0.95rem;
+            color: #2c7da0;
+            background: #e6f4ff;
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            margin-top: 0.6rem;
+        }
+
+        .appliance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .appliance-card {
+            background: #ffffffea;
+            border-radius: 1.8rem;
+            overflow: hidden;
+            box-shadow: 0 12px 20px -10px rgba(0, 0, 0, 0.15);
+            transition: all 0.25s ease;
+            border: 1px solid rgba(100, 160, 200, 0.4);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .appliance-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 28px -12px rgba(0, 0, 0, 0.2);
+            border-color: #6aa9d0;
+        }
+
+        .img-wrapper {
+            background: #f4f9fe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 1 / 1;
+            padding: 1rem;
+            border-bottom: 2px solid #cde5f5;
+        }
+
+        .appliance-img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transition: transform 0.2s;
+        }
+
+        .appliance-card:hover .appliance-img {
+            transform: scale(1.02);
+        }
+
+        .img-error {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+            color: #5a8bb0;
+        }
+
+        .img-error .big-emoji {
+            font-size: 2.8rem;
+        }
+
+        .card-info {
+            padding: 1rem 0.8rem 1.2rem;
+            text-align: center;
+            flex: 1;
+        }
+
+        .appliance-name-cn {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1e4a6e;
+        }
+
+        .pinyin {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #e67e22;
+            background: #fff0df;
+            display: inline-block;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            margin: 0.5rem 0;
+        }
+
+        .spanish {
+            background: #e0f0fe;
+            padding: 0.5rem 0.7rem;
+            border-radius: 2rem;
+            margin-top: 0.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 600;
+            color: #1f6390;
+            border: 1px solid #bddbff;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 0.5rem; }
+            .container { padding: 1rem; }
+            .appliance-grid { gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+            .appliance-name-cn { font-size: 1.4rem; }
+            .pinyin, .spanish { font-size: 0.85rem; }
+        }
+
+        @media (max-width: 480px) {
+            .appliance-grid { grid-template-columns: 1fr; }
+            .img-wrapper { aspect-ratio: 4/3; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🏠 家用电器百科 🔌</h1>
+        <div class="sub">中文 · 拼音 · Español</div>
+    </div>
+    <div class="appliance-grid" id="applianceGrid"></div>
+</div>
+<script>
+    const appliancesData = [
+        { cn: "冰箱", pinyin: "bīng xiāng", es: "nevera", imgFile: "冰箱.jpg" },
+        { cn: "电视机", pinyin: "diàn shì jī", es: "televisor", imgFile: "电视机.jpg" },
+        { cn: "电饭煲", pinyin: "diàn fàn bāo", es: "olla arrocera", imgFile: "电饭煲.jpg" },
+        { cn: "电吹风", pinyin: "diàn chuī fēng", es: "secador de pelo", imgFile: "电吹风.jpg" },
+        { cn: "面包机", pinyin: "miàn bāo jī", es: "tostadora", imgFile: "面包机.jpg" },
+        { cn: "烤箱", pinyin: "kǎo xiāng", es: "horno", imgFile: "烤箱.jpg" },
+        { cn: "电风扇", pinyin: "diàn fēng shàn", es: "ventilador", imgFile: "电风扇.jpg" },
+        { cn: "热水壶", pinyin: "rè shuǐ hú", es: "hervidor", imgFile: "热水壶.jpg" }
+    ];
+    const grid = document.getElementById('applianceGrid');
+    function handleError(img, cn) {
+        if (img.getAttribute('data-error')) return;
+        img.setAttribute('data-error', 'true');
+        const wrapper = img.parentNode;
+        const placeholder = document.createElement('div');
+        placeholder.className = 'img-error';
+        const emojiMap = { "冰箱":"🧊","电视机":"📺","电饭煲":"🍚","电吹风":"💨","面包机":"🍞","烤箱":"🔥","电风扇":"🌀","热水壶":"♨️" };
+        placeholder.innerHTML = `<div class="big-emoji">${emojiMap[cn]||'🔌'}</div><small>⚠️ 未找到 ${cn}.jpg</small>`;
+        img.style.display = 'none';
+        wrapper.appendChild(placeholder);
+    }
+    appliancesData.forEach(a => {
+        const card = document.createElement('div');
+        card.className = 'appliance-card';
+        const imgWrap = document.createElement('div');
+        imgWrap.className = 'img-wrapper';
+        const img = document.createElement('img');
+        img.className = 'appliance-img';
+        img.src = a.imgFile;
+        img.alt = a.cn;
+        img.onerror = () => handleError(img, a.cn);
+        imgWrap.appendChild(img);
+        const info = document.createElement('div');
+        info.className = 'card-info';
+        info.innerHTML = `<div class="appliance-name-cn">${a.cn}</div><div class="pinyin">${a.pinyin}</div><div class="spanish"><span>🇪🇸</span><span>${a.es}</span></div>`;
+        card.appendChild(imgWrap);
+        card.appendChild(info);
+        grid.appendChild(card);
+    });
+</script>
+</body>
+</html>
